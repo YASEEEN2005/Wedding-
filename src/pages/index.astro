@@ -3,42 +3,40 @@ import fs from "node:fs";
 import path from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Loader from "../components/Loader.astro";
-import Hero from "../components/Hero.astro";
-import LetterReveal from "../components/LetterReveal.astro";
-import Couple from "../components/Couple.astro";
-import Story from "../components/Story.astro";
-import Events from "../components/Events.astro";
-import RingsShowcase from "../components/RingsShowcase.astro";
-import Countdown from "../components/Countdown.astro";
-import Venue from "../components/Venue.astro";
-import Gallery from "../components/Gallery.astro";
-import Rsvp from "../components/Rsvp.astro";
-import Footer from "../components/Footer.astro";
+import OpeningHero from "../components/OpeningHero.astro";
+import KeepsakeSection from "../components/KeepsakeSection.astro";
+import LetterSection from "../components/LetterSection.astro";
+import CalendarSection from "../components/CalendarSection.astro";
+import DanceCardSection from "../components/DanceCardSection.astro";
+import VenueSection from "../components/VenueSection.astro";
+import AtelierSection from "../components/AtelierSection.astro";
+import ClocheSection from "../components/ClocheSection.astro";
+import GuestbookSection from "../components/GuestbookSection.astro";
+import FinaleSection from "../components/FinaleSection.astro";
 
 const manifestPath = path.join(process.cwd(), "public", "frames", "manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
 ---
 
-<BaseLayout preloadPlaceholder={manifest.mobile.placeholder}>
+<BaseLayout>
   <Loader placeholder={manifest.mobile.placeholder} />
 
-  <main id="main-content">
-    <Hero
-      desktopPlaceholder={manifest.desktop.placeholder}
-      mobilePlaceholder={manifest.mobile.placeholder}
-    />
-    <LetterReveal />
-    <Couple />
-    <Story />
-    <Events />
-    <RingsShowcase />
-    <Countdown />
-    <Venue />
-    <Gallery />
-    <Rsvp />
-  </main>
+  <OpeningHero
+    desktopPlaceholder={manifest.desktop.placeholder}
+    mobilePlaceholder={manifest.mobile.placeholder}
+  />
 
-  <Footer />
+  <main id="invitation" tabindex="-1">
+    <KeepsakeSection />
+    <LetterSection />
+    <CalendarSection />
+    <DanceCardSection />
+    <VenueSection />
+    <AtelierSection />
+    <ClocheSection />
+    <GuestbookSection />
+    <FinaleSection />
+  </main>
 
   <script
     type="application/json"
@@ -47,62 +45,36 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
   />
 
   <script>
-    import { initHeroExperience } from "../lib/hero-controller";
+    import { initCloneHero } from "../lib/clone-hero";
 
     const manifestEl = document.getElementById("frames-manifest");
     if (manifestEl?.textContent) {
       const manifest = JSON.parse(manifestEl.textContent);
-      void initHeroExperience(manifest);
+      void initCloneHero(manifest);
     }
 
-    let letterLoaded = false;
-    let belowFoldLoaded = false;
-
-    const letterEl = document.getElementById("letter-section");
-    const coupleEl = document.getElementById("couple-section");
-
-    const loadLetter = () => {
-      if (letterLoaded) return;
-      letterLoaded = true;
-      import("../lib/letter-controller").then((m) => m.initLetterReveal());
+    let interactionsLoaded = false;
+    const loadInteractions = () => {
+      if (interactionsLoaded) return;
+      interactionsLoaded = true;
+      import("../lib/clone-interactions").then((m) => m.initCloneInteractions());
     };
 
-    const loadBelowFold = () => {
-      if (belowFoldLoaded) return;
-      belowFoldLoaded = true;
-      import("../lib/below-fold").then((m) => m.initBelowFold());
-    };
-
-    // Trigger letter & below-fold init immediately once loader completes,
-    // or earlier if user jumps down directly. Keep Three.js strictly lazy per section observer.
-    window.addEventListener(
-      "wedding:ready",
-      () => {
-        loadLetter();
-        loadBelowFold();
-      },
-      { once: true }
-    );
-
+    window.addEventListener("wedding:ready", loadInteractions, { once: true });
     if ("IntersectionObserver" in window) {
-      const targets = [letterEl, coupleEl, document.getElementById("rings-section")].filter(
-        Boolean
-      ) as Element[];
-      const obs = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            if (entry.target === letterEl) loadLetter();
-            else loadBelowFold();
-            obs.unobserve(entry.target);
-          }
-        },
-        { rootMargin: "900px 0px" }
-      );
-      targets.forEach((t) => obs.observe(t));
-    } else {
-      loadLetter();
-      loadBelowFold();
+      const anchor = document.getElementById("keepsake");
+      if (anchor) {
+        const obs = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              loadInteractions();
+              obs.disconnect();
+            }
+          },
+          { rootMargin: "700px 0px" }
+        );
+        obs.observe(anchor);
+      }
     }
   </script>
 </BaseLayout>

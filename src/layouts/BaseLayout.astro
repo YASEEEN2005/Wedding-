@@ -2,17 +2,16 @@
 import { WEDDING } from "../data/wedding";
 import "../styles/theme.css";
 import "../styles/global.css";
+import "../styles/scenes.css";
 
 interface Props {
   title?: string;
   description?: string;
-  preloadPlaceholder?: string;
 }
 
 const {
   title = WEDDING.meta.title,
   description = WEDDING.meta.description,
-  preloadPlaceholder,
 } = Astro.props;
 ---
 
@@ -24,9 +23,8 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={WEDDING.meta.canonical} />
-    <meta name="theme-color" content="#0b0d1a" />
+    <meta name="theme-color" content="#101c3f" />
 
-    <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
@@ -42,27 +40,24 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={WEDDING.meta.ogImage} />
 
-    <!-- Preload only the 2 critical woff2 fonts + first-frame placeholder if provided -->
+    <!-- Preload critical display font & silk backdrop -->
     <link
       rel="preload"
-      href="/fonts/cormorant-garamond-latin-400.woff2"
+      href="/fonts/starlit-titles.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/plus-jakarta-sans-latin-400.woff2"
+      href="/fonts/manrope.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    {preloadPlaceholder && (
-      <link rel="preload" as="image" href={preloadPlaceholder} />
-    )}
+    <link rel="preload" href="/assets/silk.webp" as="image" />
 
     <script is:inline>
-      // Set performance tier attribute synchronously before paint so CSS adapts cleanly
       (function () {
         try {
           var nav = navigator;

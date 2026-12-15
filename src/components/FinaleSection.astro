@@ -1,0 +1,70 @@
+---
+import { WEDDING } from "../data/wedding";
+
+const stars = [
+  { left: "14%", top: "17%", size: "15px", dur: "5.2s", delay: "0s" },
+  { left: "79%", top: "12%", size: "8px", dur: "4.1s", delay: "-2s" },
+  { left: "91%", top: "48%", size: "14px", dur: "6.1s", delay: "0s" },
+  { left: "21%", top: "58%", size: "8px", dur: "3.9s", delay: "0s" },
+  { left: "70%", top: "72%", size: "12px", dur: "4.8s", delay: "0s" },
+  { left: "8%", top: "83%", size: "7px", dur: "5.7s", delay: "-1s" },
+  { left: "32%", top: "7%", size: "4px", dur: "3.2s", delay: "-4s" },
+  { left: "86%", top: "88%", size: "5px", dur: "5.3s", delay: "-2s" },
+  { left: "9%", top: "41%", size: "5px", dur: "4.4s", delay: "-2s" },
+];
+---
+
+<footer id="finale" class="finale art-onstage">
+  <div class="star-field" aria-hidden="true">
+    {stars.map((s) => (
+      <i
+        style={`left: ${s.left}; top: ${s.top}; --size: ${s.size}; animation-duration: ${s.dur}; animation-delay: ${s.delay};`}
+      ></i>
+    ))}
+  </div>
+
+  <p class="farewell">{WEDDING.finale.farewell}</p>
+
+  <!-- 3D Pearl Music Box & Interlocked Rings Centerpiece (Three.js on desktop, 2.5D fallback on touch/low-end) -->
+  <div id="music-box-wrap" class="music-box-wrap">
+    <div id="music-box-3d" class="music-box-3d" aria-hidden="true"></div>
+
+    <div id="music-box" class="music-box" aria-hidden="true">
+      <div class="music-shadow"></div>
+      <img
+        class="music-case"
+        src="/assets/pearl-music-box.webp"
+        width="420"
+        height="420"
+        loading="lazy"
+        decoding="async"
+        alt=""
+      />
+      <div class="turntable-shadow"></div>
+      <div class="music-dancers">
+        <img
+          src="/assets/porcelain-waltz.webp"
+          width="240"
+          height="340"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </div>
+      <i class="box-glint"></i>
+    </div>
+  </div>
+
+  <div class="signature">
+    {WEDDING.couple.partnerOne} &amp; {WEDDING.couple.partnerTwo}
+  </div>
+
+  <div class="finale-actions">
+    <button id="replay" class="secondary" type="button">Replay the opening</button>
+    <button id="music-toggle" class="secondary" type="button" aria-pressed="false">
+      Music: Off
+    </button>
+  </div>
+
+  <small>{WEDDING.finale.tag}</small>
+</footer>

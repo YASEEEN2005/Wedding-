@@ -1,0 +1,29 @@
+---
+import { WEDDING } from "../data/wedding";
+---
+
+<section id="venue" class="panel venue">
+  <span class="eyebrow">{WEDDING.venue.eyebrow}</span>
+  <h2>{WEDDING.venue.name}</h2>
+
+  <figure class="venue-picture">
+    <img
+      src="/assets/moonlit-garden.webp"
+      alt={WEDDING.venue.imageAlt}
+      width="1200"
+      height="675"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <p>{WEDDING.venue.address}</p>
+  <a
+    href={WEDDING.venue.mapsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="venue__map-link"
+  >
+    Open in Google Maps &#8599;
+  </a>
+</section>

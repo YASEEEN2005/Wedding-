@@ -1,0 +1,47 @@
+---
+import { WEDDING } from "../data/wedding";
+---
+
+<section id="dress-code" class="panel atelier" aria-labelledby="dress-title">
+  <span class="eyebrow">The Fairy Atelier</span>
+  <h2 id="dress-title">Dress for the Occasion</h2>
+  <p>Touch a silk swatch to dress the sketch.</p>
+
+  <div class="atelier-album">
+    <div
+      id="silk-preview"
+      class="silk-preview"
+      data-tone="sketch"
+      role="img"
+      aria-label="Couture sketch with a pleated silk ball gown"
+    >
+      <img
+        class="gown-sketch"
+        src="/assets/gown-sketch.webp"
+        width="720"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        alt=""
+      />
+      <div class="gown-skirt" aria-hidden="true"></div>
+    </div>
+
+    <fieldset class="sewn-swatches">
+      <legend class="sr-only">Choose a silk colour</legend>
+      {WEDDING.swatches.map((sw) => (
+        <label>
+          <input type="radio" name="silk" value={sw.id} data-label={sw.label} />
+          <span class={`silk-sample ${sw.id}`}></span>
+          <span>{sw.label}</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+
+  <p class="silk-selection">
+    <span class="thread-line" aria-hidden="true"></span>
+    <output id="silk-name">Pencil sketch</output>
+    <span class="thread-line" aria-hidden="true"></span>
+  </p>
+</section>

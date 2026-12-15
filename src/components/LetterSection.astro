@@ -1,0 +1,31 @@
+---
+import { WEDDING } from "../data/wedding";
+---
+
+<section id="letter" class="panel letter">
+  <details id="letter-details">
+    <summary aria-expanded="false">
+      <img
+        class="seal"
+        src="/assets/monogram-seal.webp"
+        width="104"
+        height="104"
+        loading="eager"
+        decoding="async"
+        alt={`Wax seal with ${WEDDING.couple.partnerOne} and ${WEDDING.couple.partnerTwo}'s initials`}
+      />
+      <span class="letter-title">A Letter for You</span>
+      <small class="letter-action">Break the seal</small>
+    </summary>
+    <div class="letter-slot">
+      <div class="letter-sheet">
+        <h2>{WEDDING.letter.heading}</h2>
+        <p>{WEDDING.letter.body}</p>
+        <p class="signature">
+          {WEDDING.letter.signOff}<br />
+          {WEDDING.couple.partnerOne} &amp; {WEDDING.couple.partnerTwo}
+        </p>
+      </div>
+    </div>
+  </details>
+</section>

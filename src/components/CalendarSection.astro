@@ -1,0 +1,73 @@
+---
+import { WEDDING } from "../data/wedding";
+
+// February 2027 begins on Monday (1st = Mon, 28th = Sun) -> 4 clean weeks!
+const weeks = [
+  [1, 2, 3, 4, 5, 6, 7],
+  [8, 9, 10, 11, 12, 13, 14],
+  [15, 16, 17, 18, 19, 20, 21],
+  [22, 23, 24, 25, 26, 27, 28],
+];
+---
+
+<section id="calendar" class="panel calendar-panel" aria-labelledby="calendar-title">
+  <div class="almanac">
+    <div class="almanac-page">
+      <span class="eyebrow">The wedding calendar</span>
+      <h2 id="calendar-title">{WEDDING.date.monthYear}</h2>
+
+      <table class="calendar" aria-label={WEDDING.date.monthYear}>
+        <thead>
+          <tr>
+            <th scope="col">Mon</th>
+            <th scope="col">Tue</th>
+            <th scope="col">Wed</th>
+            <th scope="col">Thu</th>
+            <th scope="col">Fri</th>
+            <th scope="col">Sat</th>
+            <th scope="col">Sun</th>
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week) => (
+            <tr>
+              {week.map((day) => (
+                <td>
+                  {day === WEDDING.date.dayNumber ? (
+                    <button
+                      id="wedding-day-btn"
+                      class="wedding-day"
+                      type="button"
+                      aria-label={`Sunday, ${WEDDING.date.display}. Show wedding times`}
+                      aria-controls="day-note"
+                      aria-expanded="false"
+                    >
+                      {day}
+                    </button>
+                  ) : (
+                    day
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="calendar-prompt">Touch the starred date</p>
+    </div>
+  </div>
+
+  <div id="day-note" class="day-note" hidden>
+    {WEDDING.daySchedule.map((item) => (
+      <p>
+        <time datetime={item.timeAttr}>{item.timeLabel}</time>
+        <span>{item.label}</span>
+      </p>
+    ))}
+  </div>
+
+  <button id="calendar-ics-btn" type="button" class="button secondary calendar-download">
+    Add to calendar
+  </button>
+</section>

@@ -1,0 +1,110 @@
+---
+import { WEDDING } from "../data/wedding";
+
+const stars = [
+  { left: "14%", top: "17%", size: "15px", dur: "5.2s", delay: "0s" },
+  { left: "79%", top: "12%", size: "8px", dur: "4.1s", delay: "-2s" },
+  { left: "91%", top: "48%", size: "14px", dur: "6.1s", delay: "0s" },
+  { left: "21%", top: "58%", size: "8px", dur: "3.9s", delay: "0s" },
+  { left: "70%", top: "72%", size: "12px", dur: "4.8s", delay: "0s" },
+  { left: "8%", top: "83%", size: "7px", dur: "5.7s", delay: "-1s" },
+  { left: "32%", top: "7%", size: "4px", dur: "3.2s", delay: "-4s" },
+  { left: "86%", top: "88%", size: "5px", dur: "5.3s", delay: "-2s" },
+  { left: "9%", top: "41%", size: "5px", dur: "4.4s", delay: "-2s" },
+];
+---
+
+<section id="dance-card" class="program art-onstage" aria-labelledby="evening-title">
+  <div class="star-field" aria-hidden="true">
+    {stars.map((s) => (
+      <i
+        style={`left: ${s.left}; top: ${s.top}; --size: ${s.size}; animation-duration: ${s.dur}; animation-delay: ${s.delay};`}
+      ></i>
+    ))}
+  </div>
+
+  <div class="dance-card">
+    <span class="eyebrow">The dance card</span>
+    <h2 id="evening-title">The Evening Unfolds</h2>
+
+    <div
+      id="paper-theatre"
+      class="paper-theatre"
+      data-open="false"
+      data-curtains="closed"
+      role="group"
+      aria-label="Evening programme"
+    >
+      <div class="stage-frame">
+        <div class="paper-set" aria-hidden="true">
+          <img
+            id="stage-set-art"
+            class="set-art"
+            src={WEDDING.scenes[0].art}
+            width="621"
+            height="621"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div id="paper-couple" class="paper-couple" hidden>
+            <img
+              src="/assets/porcelain-waltz.webp"
+              width="240"
+              height="340"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="stage-drape drape-left" aria-hidden="true"></div>
+        <div class="stage-drape drape-right" aria-hidden="true"></div>
+        <img
+          class="stage-arch"
+          src="/assets/theatre-arch.webp"
+          width="620"
+          height="620"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+
+        <button
+          id="open-playbill"
+          type="button"
+          class="open-playbill"
+          aria-controls="theatre-controls"
+        >
+          Open the dance card
+        </button>
+      </div>
+
+      <ol id="scene-captions" class="scene-captions" aria-live="polite" aria-atomic="true">
+        {WEDDING.scenes.map((scene, idx) => (
+          <li
+            data-scene-index={idx}
+            data-art={scene.art}
+            data-couple={scene.showCouple ? "true" : "false"}
+            hidden={idx !== 0}
+          >
+            <time datetime={scene.timeAttr}>{scene.timeLabel}</time>
+            <h3>{scene.title}</h3>
+            <p>{scene.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="theatre-controls" id="theatre-controls" hidden>
+        <button id="scene-back" class="scene-back" type="button" aria-label="Previous scene">
+          &#8249;
+        </button>
+        <span id="scene-count" class="scene-count">Scene 1 of {WEDDING.scenes.length}</span>
+        <button id="scene-next" class="scene-next" type="button" aria-label="Next scene">
+          &#8250;
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

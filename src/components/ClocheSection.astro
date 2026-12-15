@@ -1,0 +1,54 @@
+---
+import { WEDDING } from "../data/wedding";
+---
+
+<section id="guest-notes" class="panel cloche-notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">Good to Know</h2>
+  <p>Choose a question to lift the glass.</p>
+
+  <div class="cloche-layout">
+    <div id="table-setting" class="table-setting" data-lifted="false">
+      <div class="folded-note" aria-hidden="true">
+        <img
+          src="/assets/monogram-seal.webp"
+          width="220"
+          height="220"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </div>
+      <div class="glass-lid" aria-hidden="true">
+        <img
+          src="/assets/glass-dome.webp"
+          width="420"
+          height="340"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </div>
+      <div
+        class="answer-card"
+        id="cloche-answer"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+    </div>
+
+    <div class="note-questions" role="group" aria-label="Guest questions">
+      {WEDDING.faqs.map((faq) => (
+        <button
+          type="button"
+          class="cloche-q-btn"
+          aria-controls="cloche-answer"
+          aria-pressed="false"
+          data-answer={faq.answer}
+        >
+          {faq.question}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

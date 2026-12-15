@@ -1,0 +1,83 @@
+---
+import { WEDDING } from "../data/wedding";
+---
+
+<section id="rsvp" class="panel guestbook-section" aria-labelledby="rsvp-title">
+  <h2 id="rsvp-title">Will You Join Us?</h2>
+
+  <div id="guest-book" class="guest-book">
+    <div class="book-imprint">
+      <img
+        src="/assets/monogram-seal.webp"
+        width="220"
+        height="220"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <span>Guest Book</span>
+    </div>
+    <div id="signed-page" class="signed-page">
+      <span class="ink-name" id="ink-name" aria-hidden="true">Your name</span>
+      <span class="ink-star" aria-hidden="true">&#10022;</span>
+    </div>
+    <img
+      class="book-quill"
+      src="/assets/feather-quill.webp"
+      width="180"
+      height="340"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <form
+    id="guest-form"
+    data-wa-number={WEDDING.rsvp.whatsappNumber}
+    data-couple={`${WEDDING.couple.partnerOne} & ${WEDDING.couple.partnerTwo}`}
+  >
+    <div id="entry-fields">
+      <label>
+        Full name
+        <input id="guest-name-input" name="name" autocomplete="name" required />
+      </label>
+
+      <fieldset>
+        <legend>Will you attend?</legend>
+        <label class="choice">
+          <input type="radio" name="attendance" value="yes" required />
+          <span>Joyfully accepts</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="attendance" value="no" />
+          <span>Regretfully declines</span>
+        </label>
+      </fieldset>
+
+      <label>
+        Dietary requirements
+        <textarea name="notes" rows="2"></textarea>
+      </label>
+
+      <button type="submit">Sign the guest book</button>
+    </div>
+
+    <p class="local-note">{WEDDING.rsvp.note}</p>
+    <p id="response" role="status"></p>
+    <p id="wa-fallback" class="local-note" hidden>
+      <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer">
+        Send RSVP via WhatsApp ({WEDDING.rsvp.whatsappDisplay})
+      </a>
+    </p>
+    <button
+      id="edit-entry"
+      class="secondary"
+      type="button"
+      aria-controls="entry-fields"
+      hidden
+    >
+      Edit my entry
+    </button>
+  </form>
+</section>
