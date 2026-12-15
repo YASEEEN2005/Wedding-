@@ -1,0 +1,108 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  will-change: transform, opacity;
+}
+
+.loader.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+  pointer-events: none;
+}
+
+.loader__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  opacity: 0.36;
+}
+
+.loader__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(11, 13, 26, 0.45) 0%,
+    rgba(11, 13, 26, 0.92) 78%
+  );
+}
+
+.loader__card {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 100%);
+  text-align: center;
+}
+
+.loader__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.loader__monogram {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.8rem, 6vw, 3.8rem);
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.loader__names {
+  margin: 0 0 1.85rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.loader__track {
+  width: 100%;
+  height: 2px;
+  background: rgba(246, 242, 255, 0.14);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.loader__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--grad-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.16s linear;
+}
+
+.loader__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.loader__pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .loader__bar {
+    transition-duration: 0.01ms;
+  }
+}

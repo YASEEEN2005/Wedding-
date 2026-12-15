@@ -1,0 +1,85 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Rsvp.css";
+---
+
+<section id="rsvp-section" class="rsvp section-pad below-fold" aria-labelledby="rsvp-heading">
+  <div class="container rsvp__inner">
+    <header class="rsvp__header" data-reveal>
+      <p class="eyebrow">Kind Reply</p>
+      <h2 id="rsvp-heading" class="display-heading">Will You Join Us?</h2>
+      <p class="rsvp__deadline">{WEDDING.rsvp.deadline}</p>
+    </header>
+
+    <form
+      id="rsvp-form"
+      class="atelier-form"
+      data-reveal
+      data-wa-number={WEDDING.rsvp.whatsappNumber}
+      data-couple={`${WEDDING.couple.partnerOne.name} & ${WEDDING.couple.partnerTwo.name}`}
+      novalidate
+    >
+      <div class="atelier-form__row">
+        <label class="atelier-field">
+          <span class="atelier-field__label">Your Name</span>
+          <input
+            type="text"
+            name="name"
+            required
+            autocomplete="name"
+            placeholder="e.g. Rohan Sharma"
+          />
+        </label>
+
+        <label class="atelier-field">
+          <span class="atelier-field__label">Number of Guests</span>
+          <select name="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5+ Guests</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="atelier-attendance">
+        <legend class="atelier-field__label">Attendance</legend>
+        <div class="atelier-pills">
+          <label class="atelier-pill">
+            <input type="radio" name="attending" value="yes" checked />
+            <span>Joyfully attending</span>
+          </label>
+          <label class="atelier-pill">
+            <input type="radio" name="attending" value="no" />
+            <span>Sending blessings from afar</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="atelier-field">
+        <span class="atelier-field__label">Note or Dietary Preference (Optional)</span>
+        <textarea
+          name="message"
+          rows="2"
+          placeholder="Share a warm note for the couple..."
+        ></textarea>
+      </label>
+
+      <p id="rsvp-error" class="atelier-form__error" role="alert" hidden></p>
+
+      <div class="atelier-form__actions">
+        <button type="submit" class="btn-primary btn-primary--solid">
+          Send RSVP via WhatsApp
+        </button>
+        <span class="atelier-form__hint">
+          Opens WhatsApp to {WEDDING.rsvp.whatsappDisplay}
+        </span>
+      </div>
+
+      <p id="rsvp-preview" class="atelier-form__preview" hidden>
+        WhatsApp link ready: <a id="rsvp-wa-link" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+      </p>
+    </form>
+  </div>
+</section>

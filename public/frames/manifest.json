@@ -1,0 +1,18 @@
+{
+  "desktop": {
+    "count": 240,
+    "width": 1280,
+    "height": 720,
+    "ext": "webp",
+    "step": 1,
+    "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBQCdASokABQAPvVwrU+qpqSiKrgMAVAeiWMArk9fQIlM4KzUiZQ1bvkA8UQQxCXAAP7OvWuaRe9NMzD9WRcRHrE+thNwQ/KWxcDaMApV33hjb2XvueiOAe8A/i3nnjoVdDKIgJnm6F1vFrf/aOjckeV6UiilEKKCDZc+4Qul5hUJ/gNbePoSH/k6L6w7QDBS28mYAAA="
+  },
+  "mobile": {
+    "count": 80,
+    "width": 720,
+    "height": 1280,
+    "ext": "webp",
+    "step": 2,
+    "placeholder": "data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAABQCQCdASokAEAAPuFip04opiOiMrkuYRAcCUATpmzoi4Y97hlWREjwZFJKYx/t2YzMioXTcLpwA6L14aCvc00LNTNYDQER+PLA8bEt4h/UYwFmgAD+72EPi0jZiEBRdSf271UR3Wf6slqFdGPeLm8u12NQsNSnALgDSfLydI7BsUGQgotytHkXXpv/O8B38cenXGSVI2oW7ZAj+GBOwPY4T7LazN8dQtQkmvVDiQrf9/xzKTehltR6LQEdTMZVaD0fOvCw/y3V7Fqcmu9EmoQG1XdwuabDJlUVxxOaV22lu80BfqNsrsXgUyd2RFhaLsUMbOE87BggM6WMLw9IKjeWd+negQl8q6jAAA=="
+  }
+}

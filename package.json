@@ -1,0 +1,19 @@
+{
+  "name": "wedding-invitation",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "frames": "node scripts/build-frames.mjs",
+    "prebuild": "node -e \"import('node:fs').then(async f=>{if(!f.existsSync('public/frames/manifest.json')){await import('./scripts/build-frames.mjs')}})\"",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
+  }
+}

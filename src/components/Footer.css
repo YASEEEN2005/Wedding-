@@ -1,0 +1,71 @@
+.footer {
+  background: transparent;
+  color: var(--ink);
+  padding-bottom: max(4.5rem, env(safe-area-inset-bottom));
+}
+
+.footer__inner {
+  text-align: center;
+  max-width: 660px;
+}
+
+.footer__ornament {
+  width: 112px;
+  height: 24px;
+  margin: 0 auto 1.75rem;
+  color: var(--accent);
+}
+
+.footer__families {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.footer__closing {
+  margin: 0 0 1.75rem;
+  color: var(--ink-soft);
+}
+
+.footer__signoff {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.2rem);
+  color: var(--accent);
+}
+
+.footer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.footer__pill {
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer__pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .footer__pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+}

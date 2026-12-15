@@ -1,0 +1,150 @@
+.rsvp {
+  background: transparent;
+  color: var(--ink);
+}
+
+.rsvp__inner {
+  max-width: 760px;
+}
+
+.rsvp__header {
+  text-align: center;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.rsvp__deadline {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.atelier-form {
+  display: grid;
+  gap: 1.85rem;
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.atelier-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 600px) {
+  .atelier-form__row {
+    grid-template-columns: 1.5fr 0.85fr;
+  }
+}
+
+.atelier-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.atelier-field__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.atelier-field input,
+.atelier-field select,
+.atelier-field textarea {
+  width: 100%;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(229, 179, 104, 0.34);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  transition: border-color 0.25s ease;
+}
+
+.atelier-field input:focus-visible,
+.atelier-field select:focus-visible,
+.atelier-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-bottom-color: var(--accent);
+}
+
+.atelier-field select option {
+  background-color: #14182d;
+  color: var(--ink);
+}
+
+.atelier-attendance {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.atelier-pills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .atelier-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.atelier-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(229, 179, 104, 0.26);
+  cursor: pointer;
+  font-size: 0.94rem;
+  transition: border-color 0.25s ease;
+}
+
+.atelier-pill:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(229, 179, 104, 0.08);
+}
+
+.atelier-pill input {
+  accent-color: var(--accent);
+}
+
+.atelier-form__error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #f6b4b4;
+}
+
+.atelier-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.atelier-form__hint {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.atelier-form__preview {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--accent-2);
+}
+
+.atelier-form__preview a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}

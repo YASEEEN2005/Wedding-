@@ -1,0 +1,48 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Couple.css";
+
+const { partnerOne, partnerTwo, taglineEn } = WEDDING.couple;
+const people = [partnerOne, partnerTwo];
+---
+
+<section id="couple-section" class="couple section-pad below-fold" aria-labelledby="couple-heading">
+  <div class="container">
+    <header class="couple__header" data-reveal>
+      <p class="eyebrow eyebrow--on-light">The Couple</p>
+      <h2 id="couple-heading" class="display-heading">
+        {partnerOne.name} <span class="couple__amp" aria-hidden="true">&amp;</span> {partnerTwo.name}
+      </h2>
+      <p class="couple__sub">{taglineEn}</p>
+    </header>
+
+    <div class="couple__spread">
+      {people.map((person, idx) => (
+        <article class="couple-pillar" data-reveal>
+          <figure class="couple-pillar__arch">
+            <img
+              class="couple-pillar__img"
+              data-parallax={idx === 0 ? "18" : "-18"}
+              src={`/images/${person.imageBase}-800.webp`}
+              srcset={`/images/${person.imageBase}-400.webp 400w, /images/${person.imageBase}-800.webp 800w`}
+              sizes="(max-width: 720px) 86vw, 400px"
+              width="600"
+              height="800"
+              alt={person.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="couple-pillar__meta">
+            <p class="couple-pillar__role">{person.role}</p>
+            <h3 class="couple-pillar__name">{person.fullName}</h3>
+            <p class="couple-pillar__parents">{person.parents}</p>
+            <span class="gold-rule" aria-hidden="true"></span>
+            <p class="couple-pillar__bio">{person.bio}</p>
+          </div>
+        </article>
+      ))}
+      <div class="couple__crest" aria-hidden="true">&amp;</div>
+    </div>
+  </div>
+</section>

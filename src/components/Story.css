@@ -1,0 +1,122 @@
+.story {
+  background: transparent;
+  color: var(--ink-dark);
+}
+
+.story__header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.story__chapters {
+  position: relative;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 960px;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 780px) {
+  .story__chapters::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba(138, 90, 24, 0.08),
+      rgba(138, 90, 24, 0.45) 20%,
+      rgba(138, 90, 24, 0.45) 80%,
+      rgba(138, 90, 24, 0.08)
+    );
+  }
+}
+
+.chapter {
+  position: relative;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.chapter__watermark {
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.5rem, 8vw, 6.2rem);
+  line-height: 0.9;
+  color: rgba(138, 90, 24, 0.11);
+  pointer-events: none;
+  user-select: none;
+}
+
+.chapter__inner {
+  position: relative;
+  max-width: 44ch;
+}
+
+.chapter__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.chapter__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.chapter__text {
+  margin: 0;
+  color: var(--ink-dark-soft);
+}
+
+@media (min-width: 780px) {
+  .chapter {
+    width: calc(50% - 3rem);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .chapter::after {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    right: calc(-3rem - 4.5px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--accent-on-light);
+  }
+  .chapter--alt {
+    margin-left: auto;
+  }
+  .chapter--alt::after {
+    right: auto;
+    left: calc(-3rem - 4.5px);
+  }
+  .chapter:not(.chapter--alt) {
+    text-align: right;
+  }
+  .chapter:not(.chapter--alt) .chapter__inner {
+    margin-left: auto;
+  }
+  .chapter:not(.chapter--alt) .chapter__watermark {
+    right: auto;
+    left: 0;
+  }
+}

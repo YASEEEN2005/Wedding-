@@ -1,0 +1,33 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Story.css";
+---
+
+<section id="story-section" class="story section-pad below-fold" aria-labelledby="story-heading">
+  <div class="container">
+    <header class="story__header" data-reveal>
+      <p class="eyebrow eyebrow--on-light">How It Began</p>
+      <h2 id="story-heading" class="display-heading">Our Story</h2>
+    </header>
+
+    <ol class="story__chapters">
+      {WEDDING.story.map((beat, idx) => (
+        <li
+          class={`chapter ${idx % 2 === 1 ? "chapter--alt" : ""}`}
+          data-reveal
+        >
+          <span class="chapter__watermark" aria-hidden="true">{beat.year}</span>
+          <div class="chapter__inner">
+            <p class="chapter__label">
+              <span>{beat.chapter}</span>
+              <span class="chapter__sep" aria-hidden="true">·</span>
+              <span>{beat.year}</span>
+            </p>
+            <h3 class="chapter__title">{beat.title}</h3>
+            <p class="chapter__text">{beat.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

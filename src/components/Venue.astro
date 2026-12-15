@@ -1,0 +1,49 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Venue.css";
+
+const { venue } = WEDDING;
+---
+
+<section id="venue-section" class="venue section-pad below-fold" aria-labelledby="venue-heading">
+  <div class="container venue__grid">
+    <div class="venue__info" data-reveal>
+      <p class="eyebrow">The Destination</p>
+      <h2 id="venue-heading" class="display-heading">{venue.name}</h2>
+      <p class="venue__city">{venue.city}</p>
+      <p class="venue__coords">{venue.coordinates}</p>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p class="venue__address">{venue.address}</p>
+      <p class="venue__note">{venue.note}</p>
+
+      <div class="venue__actions">
+        <a
+          href={venue.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary btn-primary--solid"
+        >
+          Open in Google Maps
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="venue__map-frame" data-reveal>
+      <img
+        src={`/images/${venue.imageBase}-800.webp`}
+        srcset={`/images/${venue.imageBase}-400.webp 400w, /images/${venue.imageBase}-800.webp 800w`}
+        sizes="(max-width: 820px) 92vw, 560px"
+        width="800"
+        height="500"
+        alt={venue.imageAlt}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="venue__caption">
+        <span>{venue.name}</span>
+        <span>{venue.city}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

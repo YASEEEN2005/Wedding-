@@ -1,0 +1,47 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./RingsShowcase.css";
+---
+
+<section
+  id="rings-section"
+  class="rings section-pad below-fold"
+  aria-labelledby="rings-heading"
+>
+  <div class="container rings__grid">
+    <div class="rings__copy" data-reveal>
+      <p class="eyebrow">{WEDDING.vows3d.eyebrow}</p>
+      <h2 id="rings-heading" class="display-heading">{WEDDING.vows3d.heading}</h2>
+      <span class="gold-rule" aria-hidden="true"></span>
+      <p class="rings__body">{WEDDING.vows3d.body}</p>
+
+      <div class="rings__meta">
+        <span>{WEDDING.vows3d.detailA}</span>
+        <span class="rings__dot" aria-hidden="true"></span>
+        <span>{WEDDING.vows3d.detailB}</span>
+      </div>
+    </div>
+
+    <div class="rings__stage-wrap" data-reveal>
+      <!-- Interactive 3D canvas mounted dynamically on desktop non-low-end -->
+      <div id="rings-3d-host" class="rings__canvas-host" aria-label="Interactive 3D golden wedding rings">
+        <!-- Lightweight 2D fallback shown on touch / low-end or before 3D mounts -->
+        <div class="rings__fallback" aria-hidden="true">
+          <svg class="rings__svg" viewBox="0 0 280 200" fill="none">
+            <defs>
+              <linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6dda5" />
+                <stop offset="50%" stop-color="#d99b44" />
+                <stop offset="100%" stop-color="#9c651d" />
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="106" r="54" stroke="url(#ringGold)" stroke-width="9" />
+            <circle cx="170" cy="100" r="50" stroke="#f0d399" stroke-width="8" />
+            <polygon points="170,32 182,46 170,56 158,46" fill="#f6f2ff" stroke="#d99b44" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+      <p class="rings__hint" aria-hidden="true">Scroll &amp; move cursor to turn in 3D</p>
+    </div>
+  </div>
+</section>

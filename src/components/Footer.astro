@@ -1,0 +1,38 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Footer.css";
+---
+
+<footer id="footer-section" class="footer section-pad below-fold">
+  <div class="container footer__inner" data-reveal>
+    <svg class="footer__ornament" viewBox="0 0 120 24" aria-hidden="true">
+      <path d="M4 12h42M74 12h42" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
+      <path d="M60 4l6 8-6 8-6-8 6-8Z" fill="none" stroke="currentColor" stroke-width="1.1" />
+    </svg>
+
+    <p class="eyebrow">With Blessings</p>
+    <p class="footer__families">{WEDDING.blessing.families}</p>
+    <p class="footer__closing">{WEDDING.blessing.closingEn}</p>
+
+    <p class="footer__signoff">{WEDDING.blessing.signOff}</p>
+
+    <div class="footer__controls">
+      <button
+        type="button"
+        id="music-toggle"
+        class="footer__pill"
+        aria-pressed="false"
+      >
+        Music: Off
+      </button>
+
+      <button
+        type="button"
+        id="back-to-top"
+        class="footer__pill"
+      >
+        Back to top &#8593;
+      </button>
+    </div>
+  </div>
+</footer>

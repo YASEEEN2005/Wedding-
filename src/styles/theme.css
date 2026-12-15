@@ -1,0 +1,42 @@
+/* Theme palette derived from the midnight ballroom reference image & hero frames */
+:root {
+  /* Core Surfaces & Backgrounds */
+  --bg: #0b0d1a;
+  --bg-soft: #14182d;
+  --surface: #f7f1e6;
+  --surface-soft: #efe5d4;
+  --surface-dark: #171b33;
+
+  /* Ink & Contrast (WCAG AA+ verified) */
+  --ink: #f6f2ff;
+  --ink-soft: #cac1df;
+  --ink-dark: #181326;
+  --ink-dark-soft: #524863;
+
+  /* Accents (Candlelit Antique Gold & Lavender-Pearl Shimmer) */
+  --accent: #e5b368;
+  --accent-on-light: #8a5a18;
+  --accent-2: #c4b0f0;
+  --accent-2-on-light: #5c468c;
+
+  /* Hairlines & Gradients */
+  --line: rgba(229, 179, 104, 0.28);
+  --line-dark: rgba(24, 19, 38, 0.14);
+  --grad-ballroom: radial-gradient(
+    ellipse 85% 65% at 50% 25%,
+    rgba(35, 45, 92, 0.55) 0%,
+    rgba(11, 13, 26, 0.96) 72%
+  );
+  --grad-gold: linear-gradient(135deg, #f3d599 0%, #d99b44 52%, #b67628 100%);
+  --grad-pearl: linear-gradient(180deg, rgba(246, 242, 255, 0.95) 0%, rgba(196, 176, 240, 0.85) 100%);
+  --grad-hero-exit: linear-gradient(180deg, rgba(11, 13, 26, 0) 0%, rgba(11, 13, 26, 0.85) 65%, #0b0d1a 100%);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Layout & Radii */
+  --max-w: 1180px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}

@@ -1,0 +1,42 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./Loader.css";
+
+interface Props {
+  placeholder: string;
+}
+
+const { placeholder } = Astro.props;
+---
+
+<div
+  id="site-loader"
+  class="loader"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading wedding invitation"
+>
+  <div
+    class="loader__bg"
+    style={`background-image: url("${placeholder}")`}
+    aria-hidden="true"
+  ></div>
+  <div class="loader__scrim" aria-hidden="true"></div>
+
+  <div class="loader__card">
+    <p class="loader__eyebrow">You Are Invited</p>
+    <div class="loader__monogram" aria-hidden="true">{WEDDING.monogram}</div>
+    <p class="loader__names">
+      {WEDDING.couple.partnerOne.name} &amp; {WEDDING.couple.partnerTwo.name}
+    </p>
+
+    <div class="loader__track" aria-hidden="true">
+      <div id="loader-bar" class="loader__bar"></div>
+    </div>
+
+    <div class="loader__meta">
+      <span id="loader-status" class="loader__status">Preparing the film</span>
+      <span id="loader-pct" class="loader__pct">0%</span>
+    </div>
+  </div>
+</div>

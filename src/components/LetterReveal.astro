@@ -1,0 +1,114 @@
+---
+import { WEDDING } from "../data/wedding";
+import "./LetterReveal.css";
+
+const particles = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<section
+  id="letter-section"
+  class="letter-sec"
+  aria-label="Wedding date invitation letter"
+>
+  <div id="letter-stage" class="letter-sec__stage">
+    <!-- Optional desktop-only lazy Three.js canvas host (disposed when off-screen) -->
+    <div id="letter-3d-host" class="letter-sec__3d" aria-hidden="true"></div>
+
+    <!-- Cheap CSS-only drifting petals/sparkles (paused off-screen) -->
+    <div class="letter-sec__petals" aria-hidden="true">
+      {particles.map((i) => (
+        <span class={`petal petal--${i + 1}`} data-petal></span>
+      ))}
+    </div>
+
+    <div class="letter-sec__inner">
+      <div class="envelope-wrap" data-envelope-wrap>
+        <!-- Envelope container -->
+        <div class="envelope" data-envelope>
+          <div class="envelope__back"></div>
+
+          <!-- Top flap (rotates open on scroll) -->
+          <div class="envelope__flap" data-flap>
+            <svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M0,0 L400,0 L200,165 Z"
+                fill="currentColor"
+              />
+              <path
+                d="M8,4 L200,158 L392,4"
+                fill="none"
+                stroke="rgba(229,179,104,0.45)"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+
+          <!-- Front pocket folds -->
+          <div class="envelope__pocket" aria-hidden="true">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="none">
+              <polygon points="0,0 200,135 0,250" fill="#231c38" />
+              <polygon points="400,0 200,135 400,250" fill="#1e1830" />
+              <polygon points="0,250 200,120 400,250" fill="#282040" />
+              <path
+                d="M0,250 L200,120 L400,250"
+                fill="none"
+                stroke="rgba(229,179,104,0.35)"
+                stroke-width="1.4"
+              />
+            </svg>
+          </div>
+
+          <!-- Wax seal -->
+          <div class="wax-seal" data-seal aria-hidden="true">
+            <span class="wax-seal__ring"></span>
+            <span class="wax-seal__mono">{WEDDING.monogram}</span>
+          </div>
+        </div>
+
+        <!-- The Invitation Letter Card that rises & scales out of the envelope -->
+        <article class="invite-card" data-letter-card aria-label="Official wedding date card">
+          <div class="invite-card__border" aria-hidden="true"></div>
+          <p class="invite-card__eyebrow eyebrow eyebrow--on-light">
+            {WEDDING.date.letterGreeting}
+          </p>
+          <p class="invite-card__body">{WEDDING.date.letterBody}</p>
+
+          <div class="date-reveal" aria-label={`${WEDDING.date.weekday}, ${WEDDING.date.day} ${WEDDING.date.month} ${WEDDING.date.year}`}>
+            <span class="date-reveal__mask">
+              <span class="date-reveal__weekday" data-date-step="1">
+                {WEDDING.date.weekday}
+              </span>
+            </span>
+
+            <span class="date-reveal__mask">
+              <span class="date-reveal__day" data-date-step="2">
+                {WEDDING.date.day}
+              </span>
+            </span>
+
+            <span class="date-reveal__mask">
+              <span class="date-reveal__month" data-date-step="3">
+                {WEDDING.date.month}
+              </span>
+            </span>
+
+            <span class="date-reveal__mask">
+              <span class="date-reveal__year" data-date-step="4">
+                {WEDDING.date.year}
+              </span>
+            </span>
+          </div>
+
+          <span class="invite-card__line" data-date-line aria-hidden="true"></span>
+
+          <p class="invite-card__muhurtham" data-date-step="5">
+            {WEDDING.date.muhurtham}
+          </p>
+          <p class="invite-card__place" data-date-step="5">
+            {WEDDING.venue.name} · {WEDDING.venue.city}
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+---
+import { WEDDING } from "../data/wedding";
+import "../styles/theme.css";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  preloadPlaceholder?: string;
+}
+
+const {
+  title = WEDDING.meta.title,
+  description = WEDDING.meta.description,
+  preloadPlaceholder,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={WEDDING.meta.canonical} />
+    <meta name="theme-color" content="#0b0d1a" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / WhatsApp / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={WEDDING.meta.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={WEDDING.meta.ogImage} />
+
+    <!-- Preload only the 2 critical woff2 fonts + first-frame placeholder if provided -->
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {preloadPlaceholder && (
+      <link rel="preload" as="image" href={preloadPlaceholder} />
+    )}
+
+    <script is:inline>
+      // Set performance tier attribute synchronously before paint so CSS adapts cleanly
+      (function () {
+        try {
+          var nav = navigator;
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var save = Boolean(nav.connection && nav.connection.saveData);
+          var cores = nav.hardwareConcurrency || 8;
+          var mem = nav.deviceMemory || 8;
+          var tier = reduced || save || cores <= 4 || mem <= 4 ? "low" : "high";
+          document.documentElement.dataset.tier = tier;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
