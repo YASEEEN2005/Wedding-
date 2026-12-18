@@ -43,182 +43,125 @@ html[data-tier="low"] .star-field i:nth-child(even) {
   display: none;
 }
 
-/* ===== 1. Opening Film Stage ===== */
+/* ===== 1. Opening Video Hero Stage ===== */
 .opening {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
+  width: 100%;
+  height: 100svh;
+  min-height: 480px;
   overflow: hidden;
-  background: rgb(83, 64, 98);
+  background: rgb(42, 30, 58);
   color: #fff;
 }
 
-@media (min-aspect-ratio: 9 / 16) {
-  .opening {
-    background: url("/assets/silk.webp") center center / cover no-repeat rgb(83, 64, 98);
-    background-blend-mode: multiply;
-  }
-}
-
-.film-mount {
-  position: relative;
-  width: min(100%, 56.25svh);
-  aspect-ratio: 9 / 16;
-  align-self: center;
-  container-type: inline-size;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-/* When landscape desktop frames load, frame gracefully at 16:9 or portrait 9:16 */
-.film-mount[data-variant="desktop"] {
-  width: min(100%, 148svh);
-  max-height: 94svh;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.45rem;
-  box-shadow: 0 24px 64px rgba(16, 12, 32, 0.55);
-}
-
-@media (orientation: portrait) and (max-width: 640px) {
-  .film-mount {
-    width: 100%;
-  }
-}
-
-.opening.is-playing .film-mount,
-.opening.is-finished .film-mount {
-  cursor: default;
-}
-
-.hero-poster,
-.hero-canvas {
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  pointer-events: none;
+  background-color: #241936;
 }
 
-.hero-poster {
-  z-index: 0;
-}
-
-.hero-canvas {
-  z-index: 1;
-}
-
-.opening-controls {
+.hero-tap {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: 3;
-}
-
-.opening-controls button,
-.opening-controls a {
-  pointer-events: auto;
-}
-
-#watch {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  padding: clamp(2rem, 14%, 5.5rem) 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.24rem;
+  padding: 0;
   border: 0;
   border-radius: 0;
-  color: #fff;
   background: transparent;
-  text-shadow: rgb(48, 29, 64) 0 1px 3px, rgba(58, 34, 77, 0.867) 0 1px 7px;
-  transition: opacity 0.45s ease;
+  cursor: pointer;
 }
 
-#watch small {
-  font: 600 clamp(0.78rem, 3.2cqw, 0.95rem) / 1.4 var(--sans);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-
-#watch span {
-  font: clamp(1.45rem, 6.6cqw, 2.4rem) / 1.18 var(--display);
-}
-
-.opening.is-playing #watch,
-.opening.is-finished #watch {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.opening .star-field {
-  inset: 0 max(0px, 50% - 28.125svh);
-  transition: opacity 0.42s;
-}
-
-.opening.is-playing .star-field,
-.opening.is-finished .star-field {
-  opacity: 0;
-}
-
-.dance-title {
+.hero-end-scrim {
   position: absolute;
+  inset: 0;
   z-index: 2;
-  inset: max(0.85rem, 3%) 3% auto;
-  text-align: center;
-  color: rgb(255, 244, 220);
   pointer-events: none;
   opacity: 0;
-  transform: translateY(0.3rem);
-  transition: opacity 0.85s, transform 0.85s;
-  text-shadow: rgba(26, 16, 45, 0.9) 0 1px 5px, rgba(32, 18, 45, 0.6) 0 1px 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 20, 46, 0.08) 0%,
+    rgba(16, 20, 46, 0.22) 48%,
+    rgba(12, 16, 38, 0.88) 100%
+  );
+  transition: opacity 0.85s ease;
 }
 
-.dance-title.visible {
+.opening.is-complete .hero-end-scrim {
   opacity: 1;
-  transform: none;
 }
 
-.dance-title .eyebrow {
-  font-size: clamp(0.65rem, 2.5cqw, 0.9rem);
-  margin: 0 0 0.1em;
-  letter-spacing: 0.15em;
+.hero-end-card {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  width: min(92vw, 38rem);
+  padding: clamp(1.1rem, 3vw, 1.8rem) clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  color: rgb(255, 248, 236);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 30px, 0) scale(0.94);
+  transition: transform 0.85s cubic-bezier(0.2, 0.9, 0.28, 1), opacity 0.65s ease;
 }
 
-.dance-title h1 {
-  font: clamp(1.85rem, 6.5cqw, 3.35rem) / 1.18 var(--display);
-  white-space: nowrap;
-  letter-spacing: -0.02em;
+.opening.is-complete .hero-end-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0) scale(1);
 }
 
-.dance-title h1 > * {
+.hero-end-card__eyebrow {
+  margin: 0 0 0.35rem;
+  font: 600 clamp(0.7rem, 2.2vw, 0.84rem) / 1.4 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(244, 217, 168);
+  text-shadow: 0 1px 10px rgba(10, 10, 26, 0.85);
+}
+
+.hero-end-card__names {
+  margin: 0;
+  font: 400 clamp(2.15rem, 6vw, 4.1rem) / 1.1 var(--display);
+  letter-spacing: -0.015em;
+  color: rgb(255, 246, 226);
+  text-shadow: 0 2px 18px rgba(10, 10, 26, 0.9);
+}
+
+.hero-end-card__names > * {
   display: inline-block;
 }
 
-.dance-title i {
-  font: 1.04em / 1 var(--display);
-  color: rgb(247, 216, 238);
+.hero-end-card__names i {
+  font-style: normal;
+  color: rgb(240, 206, 236);
 }
 
-.dance-date {
-  font-size: clamp(0.8rem, 3cqw, 1.15rem);
-  line-height: 1.35;
-  letter-spacing: 0.055em;
+.hero-end-card__date {
+  margin: 0.45rem 0 0;
+  font: 500 clamp(0.88rem, 2.5vw, 1.08rem) / 1.4 var(--sans);
+  letter-spacing: 0.08em;
+  color: rgb(247, 232, 200);
+  text-shadow: 0 1px 12px rgba(10, 10, 26, 0.85);
+}
+
+.hero-end-card__desc {
+  margin: 0.55rem auto 1.15rem;
+  max-width: 34rem;
+  font-size: clamp(0.84rem, 2.2vw, 0.98rem);
+  line-height: 1.55;
+  color: rgba(255, 248, 242, 0.9);
+  text-shadow: 0 1px 12px rgba(10, 10, 26, 0.9);
 }
 
 .film-next {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: max(1.1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
-  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -227,10 +170,10 @@ html[data-tier="low"] .star-field i:nth-child(even) {
   padding: 0.6rem 1.4rem;
   border-radius: 999px;
   color: rgb(48, 33, 63);
-  background: linear-gradient(100deg, #eee2f1d9, #ebd6ecba 53%, #fcf3e7df),
+  background: linear-gradient(100deg, #eee2f1eb, #ebd6ecd9 53%, #fcf3e7eb),
     url("/assets/silk.webp") center 58% / cover;
   box-shadow: rgba(255, 255, 255, 0.6) 0 2px 6px inset,
-    rgba(33, 21, 47, 0.27) 0 5px 16px;
+    rgba(16, 12, 32, 0.45) 0 8px 22px;
   font: 600 0.94rem / 1.45 var(--sans);
   white-space: nowrap;
   text-decoration: none;
@@ -271,6 +214,20 @@ html[data-tier="low"] .star-field i:nth-child(even) {
   40% {
     opacity: 1;
     transform: scale(1.15);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-end-card {
+    bottom: 0.65rem;
+    padding: 0.65rem 1rem;
+  }
+  .hero-end-card__names {
+    font-size: 1.85rem;
+  }
+  .hero-end-card__desc {
+    margin: 0.35rem auto 0.65rem;
+    font-size: 0.8rem;
   }
 }
 

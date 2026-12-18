@@ -30,6 +30,8 @@ export const WEDDING = {
   couple: {
     partnerOne: "Aarav", // DEMO
     partnerTwo: "Anjali", // DEMO
+    heroDescription:
+      "With joy in our hearts and the blessings of our families, we warmly invite you to celebrate the beginning of our forever in Kochi.", // DEMO
   },
   date: {
     display: "February 14, 2027", // DEMO

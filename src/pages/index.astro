@@ -1,6 +1,4 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Loader from "../components/Loader.astro";
 import OpeningHero from "../components/OpeningHero.astro";
@@ -13,18 +11,12 @@ import AtelierSection from "../components/AtelierSection.astro";
 import ClocheSection from "../components/ClocheSection.astro";
 import GuestbookSection from "../components/GuestbookSection.astro";
 import FinaleSection from "../components/FinaleSection.astro";
-
-const manifestPath = path.join(process.cwd(), "public", "frames", "manifest.json");
-const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
 ---
 
 <BaseLayout>
-  <Loader placeholder={manifest.mobile.placeholder} />
+  <Loader placeholder="/video/hero-poster-mobile.webp" />
 
-  <OpeningHero
-    desktopPlaceholder={manifest.desktop.placeholder}
-    mobilePlaceholder={manifest.mobile.placeholder}
-  />
+  <OpeningHero />
 
   <main id="invitation" tabindex="-1">
     <KeepsakeSection />
@@ -38,20 +30,10 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
     <FinaleSection />
   </main>
 
-  <script
-    type="application/json"
-    id="frames-manifest"
-    set:html={JSON.stringify(manifest)}
-  />
-
   <script>
     import { initCloneHero } from "../lib/clone-hero";
 
-    const manifestEl = document.getElementById("frames-manifest");
-    if (manifestEl?.textContent) {
-      const manifest = JSON.parse(manifestEl.textContent);
-      void initCloneHero(manifest);
-    }
+    void initCloneHero();
 
     let interactionsLoaded = false;
     const loadInteractions = () => {

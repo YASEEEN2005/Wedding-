@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "frames": "node scripts/build-frames.mjs",
-    "prebuild": "node -e \"import('node:fs').then(async f=>{if(!f.existsSync('public/frames/manifest.json')){await import('./scripts/build-frames.mjs')}})\"",
+    "videos": "node scripts/build-hero-videos.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

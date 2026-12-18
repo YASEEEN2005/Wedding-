@@ -1,64 +1,44 @@
 ---
 import { WEDDING } from "../data/wedding";
-
-interface Props {
-  desktopPlaceholder: string;
-  mobilePlaceholder: string;
-}
-
-const { desktopPlaceholder, mobilePlaceholder } = Astro.props;
-
-const stars = [
-  { left: "14%", top: "17%", size: "15px", dur: "5.2s", delay: "0s" },
-  { left: "79%", top: "12%", size: "8px", dur: "4.1s", delay: "-2s" },
-  { left: "91%", top: "48%", size: "14px", dur: "6.1s", delay: "0s" },
-  { left: "21%", top: "58%", size: "8px", dur: "3.9s", delay: "0s" },
-  { left: "70%", top: "72%", size: "12px", dur: "4.8s", delay: "0s" },
-  { left: "8%", top: "83%", size: "7px", dur: "5.7s", delay: "-1s" },
-  { left: "32%", top: "7%", size: "4px", dur: "3.2s", delay: "-4s" },
-  { left: "86%", top: "88%", size: "5px", dur: "5.3s", delay: "-2s" },
-  { left: "9%", top: "41%", size: "5px", dur: "4.4s", delay: "-2s" },
-];
 ---
 
-<section id="opening-section" class="opening art-onstage" aria-label="Wedding film">
-  <div id="film-mount" class="film-mount">
-    <img
-      id="hero-poster"
-      class="hero-poster"
-      src={mobilePlaceholder}
-      data-desktop-src={desktopPlaceholder}
-      data-mobile-src={mobilePlaceholder}
-      alt=""
-      aria-hidden="true"
-      decoding="sync"
-    />
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+<section id="opening-section" class="opening" aria-label="Wedding invitation opening film">
+  <video
+    id="hero-video"
+    class="hero-video"
+    muted
+    playsinline
+    preload="auto"
+    poster="/video/hero-poster-mobile.webp"
+    disablepictureinpicture
+    disableremoteplayback
+  ></video>
 
-    <div class="opening-controls">
-      <button id="watch" type="button">
-        <small>Tap to open</small>
-        <span>Your Invitation</span>
-      </button>
-      <a id="film-next" class="film-next" href="#keepsake" hidden>Discover the day</a>
-    </div>
+  <!-- Subtle readability gradient shown only when the final text pops up -->
+  <div id="hero-end-scrim" class="hero-end-scrim" aria-hidden="true"></div>
 
-    <div id="dance-title" class="dance-title" aria-hidden="true">
-      <p class="eyebrow">The wedding of</p>
-      <h1>
-        <span>{WEDDING.couple.partnerOne}</span>{" "}
-        <i>&amp;</i>{" "}
-        <span>{WEDDING.couple.partnerTwo}</span>
-      </h1>
-      <p class="dance-date">{WEDDING.date.display}</p>
-    </div>
-  </div>
+  <!-- Full-screen tap target (video already displays "TAP TO OPEN YOUR INVITATION") -->
+  <button
+    id="hero-tap"
+    class="hero-tap"
+    type="button"
+    aria-label="Tap anywhere to open your invitation"
+  ></button>
 
-  <div class="star-field" aria-hidden="true">
-    {stars.map((s) => (
-      <i
-        style={`left: ${s.left}; top: ${s.top}; --size: ${s.size}; animation-duration: ${s.dur}; animation-delay: ${s.delay};`}
-      ></i>
-    ))}
+  <!-- End-of-video popup overlay (reveals around 14-15s through video completion) -->
+  <div id="hero-end-card" class="hero-end-card" aria-hidden="true">
+    <p class="hero-end-card__eyebrow">The Wedding of</p>
+    <h1 class="hero-end-card__names">
+      <span>{WEDDING.couple.partnerOne}</span>{" "}
+      <i>&amp;</i>{" "}
+      <span>{WEDDING.couple.partnerTwo}</span>
+    </h1>
+    <p class="hero-end-card__date">
+      {WEDDING.date.display} · {WEDDING.date.weekdayTime}
+    </p>
+    <p class="hero-end-card__desc">{WEDDING.couple.heroDescription}</p>
+    <a id="film-next" class="film-next hero-end-card__cta" href="#keepsake">
+      Discover the day
+    </a>
   </div>
 </section>

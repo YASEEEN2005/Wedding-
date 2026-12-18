@@ -1,63 +1,66 @@
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { FramePlayer } from "./frame-player";
-import { loadHeroFrames, pickVariant, type FramesManifest, type VariantKey } from "./frame-loader";
-import { detectPerfProfile, onPerfTierChange } from "./perf";
+import { detectPerfProfile } from "./perf";
 import { initSmoothScroll, scrollToTarget } from "./scroll";
+import { getVideoPaths, pickVideoVariant, preloadHeroVideo, type VideoVariant } from "./video-loader";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export async function initCloneHero(manifest: FramesManifest): Promise<void> {
+export async function initCloneHero(): Promise<void> {
   const loader = document.getElementById("site-loader");
   const loaderBar = document.getElementById("loader-bar");
   const loaderPct = document.getElementById("loader-pct");
   const loaderStatus = document.getElementById("loader-status");
 
   const openingSection = document.getElementById("opening-section");
-  const filmMount = document.getElementById("film-mount");
-  const canvas = document.getElementById("hero-canvas") as HTMLCanvasElement | null;
-  const poster = document.getElementById("hero-poster") as HTMLImageElement | null;
-  const watchBtn = document.getElementById("watch");
-  const nextLink = document.getElementById("film-next");
-  const danceTitle = document.getElementById("dance-title");
+  const heroVideo = document.getElementById("hero-video") as HTMLVideoElement | null;
+  const heroTap = document.getElementById("hero-tap") as HTMLButtonElement | null;
+  const heroEndCard = document.getElementById("hero-end-card");
 
-  if (!openingSection || !filmMount || !canvas) return;
+  if (!openingSection || !heroVideo) return;
 
   const perf = detectPerfProfile();
-  let activeVariant: VariantKey = pickVariant();
-
-  filmMount.dataset.variant = activeVariant;
-  if (poster) {
-    poster.src =
-      activeVariant === "mobile" ? manifest.mobile.placeholder : manifest.desktop.placeholder;
-  }
-
-  document.documentElement.style.overflow = "hidden";
+  let activeVariant: VideoVariant = pickVideoVariant();
+  let currentBlobUrl: string | null = null;
 
   const updateProgressUI = (pct: number) => {
     if (loaderBar) loaderBar.style.transform = `scaleX(${pct / 100})`;
     if (loaderPct) loaderPct.textContent = `${pct}%`;
-    if (loaderStatus && pct >= 95) loaderStatus.textContent = "Preparing the keepsake";
+    if (loaderStatus && pct >= 95) loaderStatus.textContent = "Opening invitation";
   };
 
-  let frameSet = await loadHeroFrames({
-    manifest,
-    variant: activeVariant,
-    frameStep: perf.frameStep,
-    onProgress: updateProgressUI,
-    timeoutMs: 20000,
-  });
+  const attachVariantVideo = async (variant: VideoVariant, withProgress: boolean) => {
+    const { videoUrl, posterUrl } = getVideoPaths(variant);
+    heroVideo.poster = posterUrl;
 
-  const player = new FramePlayer({
-    canvas,
-    stage: filmMount,
-    frames: frameSet,
-    isTouch: perf.isTouch,
-    dprCap: perf.dprCap,
-  });
+    const loaded = await preloadHeroVideo({
+      url: videoUrl,
+      onProgress: withProgress ? updateProgressUI : () => {},
+      timeoutMs: 20000,
+    });
 
-  await player.ready();
-  onPerfTierChange((next) => player.setDprCap(next.dprCap));
+    if (currentBlobUrl && currentBlobUrl !== loaded.src) {
+      URL.revokeObjectURL(currentBlobUrl);
+    }
+    currentBlobUrl = loaded.isBlob ? loaded.src : null;
+
+    await new Promise<void>((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      heroVideo.addEventListener("loadeddata", finish, { once: true });
+      heroVideo.addEventListener("canplay", finish, { once: true });
+      window.setTimeout(finish, 2500);
+      heroVideo.src = loaded.src;
+      heroVideo.load();
+    });
+  };
+
+  document.documentElement.style.overflow = "hidden";
+  await attachVariantVideo(activeVariant, true);
 
   document.documentElement.style.overflow = "";
   window.dispatchEvent(new CustomEvent("wedding:ready"));
@@ -68,80 +71,91 @@ export async function initCloneHero(manifest: FramesManifest): Promise<void> {
 
   await initSmoothScroll();
 
-  // Sleep hero FramePlayer when scrolled past opening
-  const heroObs = new IntersectionObserver(
-    ([entry]) => {
-      player.setSleeping(!entry.isIntersecting);
-    },
-    { rootMargin: "100% 0px 100% 0px" }
-  );
-  heroObs.observe(openingSection);
+  let endRevealed = false;
+  let hasStarted = false;
 
-  // Playback controller for the Opening Invitation Film
-  let filmTween: gsap.core.Tween | null = null;
-  const state = { progress: 0 };
-
-  const revealFinishedHero = () => {
-    openingSection.classList.remove("is-playing");
-    openingSection.classList.add("is-finished");
-    danceTitle?.classList.add("visible");
-    if (nextLink) nextLink.hidden = false;
+  const showEndCard = () => {
+    if (endRevealed) return;
+    endRevealed = true;
+    openingSection.classList.add("is-complete");
+    heroEndCard?.setAttribute("aria-hidden", "false");
+    if (heroTap) heroTap.hidden = true;
   };
 
-  const playOpeningFilm = (fromZero = false) => {
-    if (perf.reducedMotion) {
-      player.setProgress(1);
-      revealFinishedHero();
-      return;
-    }
-    if (fromZero) {
-      state.progress = 0;
-      player.setProgress(0);
-      openingSection.classList.remove("is-finished");
-      danceTitle?.classList.remove("visible");
-      if (nextLink) nextLink.hidden = true;
-    }
-    if (openingSection.classList.contains("is-playing")) return;
-    openingSection.classList.add("is-playing");
+  const resetToStart = () => {
+    endRevealed = false;
+    hasStarted = false;
+    openingSection.classList.remove("is-playing", "is-complete");
+    heroEndCard?.setAttribute("aria-hidden", "true");
+    if (heroTap) heroTap.hidden = false;
+    try {
+      heroVideo.pause();
+      heroVideo.currentTime = 0;
+    } catch {}
+  };
 
-    filmTween?.kill();
-    filmTween = gsap.to(state, {
-      progress: 1,
-      duration: fromZero ? 5.2 : Math.max(2.5, (1 - state.progress) * 5.2),
-      ease: "power1.inOut",
-      onUpdate: () => player.setProgress(state.progress),
-      onComplete: revealFinishedHero,
-    });
+  const startPlayback = async () => {
+    if (hasStarted && !heroVideo.paused) return;
+    hasStarted = true;
+    openingSection.classList.add("is-playing");
+    if (heroTap) heroTap.hidden = true;
+
+    try {
+      await heroVideo.play();
+    } catch {
+      // If autoplay/playback is blocked by browser policy, reveal final state gracefully
+      showEndCard();
+    }
   };
 
   if (perf.reducedMotion) {
-    player.setProgress(1);
-    revealFinishedHero();
+    const dur = Number.isFinite(heroVideo.duration) && heroVideo.duration > 1 ? heroVideo.duration : 16;
+    try {
+      heroVideo.currentTime = Math.max(0, dur - 0.15);
+    } catch {}
+    showEndCard();
   }
 
-  watchBtn?.addEventListener("click", () => playOpeningFilm(true));
+  heroTap?.addEventListener("click", () => {
+    void startPlayback();
+  });
 
-  // If user scrolls directly into Keepsake without clicking Tap to Open, smoothly advance hero
-  ScrollTrigger.create({
-    trigger: openingSection,
-    start: "top top",
-    end: "bottom top",
-    onLeave: () => {
-      if (!openingSection.classList.contains("is-finished")) {
-        state.progress = 1;
-        player.setProgress(1);
-        revealFinishedHero();
+  // Reveal couple name, date & description at ~14s (before/as the 16.4s video concludes)
+  heroVideo.addEventListener("timeupdate", () => {
+    if (!hasStarted || endRevealed) return;
+    const dur = Number.isFinite(heroVideo.duration) && heroVideo.duration > 0 ? heroVideo.duration : 16.4;
+    const triggerAt = Math.min(14.0, Math.max(0, dur - 2.2));
+    if (heroVideo.currentTime >= triggerAt) {
+      showEndCard();
+    }
+  });
+
+  heroVideo.addEventListener("ended", () => {
+    showEndCard();
+    openingSection.classList.remove("is-playing");
+  });
+
+  // Pause video automatically when scrolled out of view to save battery/CPU
+  const visObs = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting && !heroVideo.paused) {
+        heroVideo.pause();
       }
     },
-  });
+    { threshold: 0.05 }
+  );
+  visObs.observe(openingSection);
 
-  // Expose replay handler for Finale "Replay the opening" button
+  // Replay from Finale button
   window.addEventListener("wedding:replay", () => {
     scrollToTarget(0);
-    window.setTimeout(() => playOpeningFilm(true), 450);
+    window.setTimeout(() => {
+      resetToStart();
+      void startPlayback();
+    }, 450);
   });
 
-  // ===== 2. Keepsake 3D Hinged Save-the-Date Box (--opening: 0 -> 1) =====
+  // ===== Keepsake 3D Hinged Save-the-Date Box (--opening: 0 -> 1) =====
   const keepsake = document.getElementById("keepsake");
   const dateStage = document.getElementById("date-stage");
   const boxTrigger = document.getElementById("box-trigger");
@@ -190,29 +204,24 @@ export async function initCloneHero(manifest: FramesManifest): Promise<void> {
     }
   }
 
-  // Re-pick mobile vs desktop variant on orientation change
-  let variantTimer: number | undefined;
-  let switching = false;
-  const handleResizeVariant = () => {
-    window.clearTimeout(variantTimer);
-    variantTimer = window.setTimeout(async () => {
-      const next = pickVariant();
-      if (next !== activeVariant && !switching) {
-        switching = true;
+  // Re-pick mobile vs desktop video variant if orientation flips before playback finishes
+  let resizeTimer: number | undefined;
+  const handleOrientation = () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(async () => {
+      const next = pickVideoVariant();
+      if (next !== activeVariant) {
         activeVariant = next;
-        filmMount.dataset.variant = next;
-        frameSet = await loadHeroFrames({
-          manifest,
-          variant: next,
-          frameStep: detectPerfProfile().frameStep,
-          onProgress: () => {},
-          timeoutMs: 15000,
-        });
-        player.swapFrameSet(frameSet);
-        switching = false;
+        const wasPlaying = !heroVideo.paused;
+        const savedTime = heroVideo.currentTime || 0;
+        await attachVariantVideo(next, false);
+        try {
+          heroVideo.currentTime = savedTime;
+          if (wasPlaying) void heroVideo.play();
+        } catch {}
       }
-    }, 280);
+    }, 300);
   };
-  window.addEventListener("orientationchange", handleResizeVariant, { passive: true });
-  window.addEventListener("resize", handleResizeVariant, { passive: true });
+  window.addEventListener("orientationchange", handleOrientation, { passive: true });
+  window.addEventListener("resize", handleOrientation, { passive: true });
 }
